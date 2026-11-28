@@ -56,8 +56,8 @@ test('resources.json is valid and lists every required resource', async () => {
     'The Word',
     'Word Usage Guide',
     'Course Compare',
-    'Rate my Professor',
-    'Internal Word and Rate my Professor Intake Form',
+    'Rate My Professor',
+    'Internal Word and Rate My Professor Intake Form',
     'Printer Connection Guide',
     'GPA Calculator',
   ]) {
@@ -65,7 +65,7 @@ test('resources.json is valid and lists every required resource', async () => {
   }
   const sectionTitles = sections.map((s) => s.title);
   assert.ok(sectionTitles.includes('Internships'));
-  assert.ok(sectionTitles.includes('Past tests'));
+  assert.ok(sectionTitles.includes('Past Tests'));
 });
 
 test('resource validation rejects unsafe or broken links', () => {
@@ -119,4 +119,14 @@ test('official logo files are used when present', async () => {
     brand: { thetaXiLogo: '/static/brand/theta-xi-logo.png', georgiaTechLogo: null },
   });
   assert.match(html, /src="\/static\/brand\/theta-xi-logo\.png"/);
+});
+
+test('widget size and type options are validated', () => {
+  const one = (extra) => validateResources({ sections: [{ title: 'S', resources: [{ title: 'R', url: '', ...extra }] }] });
+  assert.equal(one({}).at(0).resources[0].size, 'small');
+  assert.equal(one({ size: 'large' })[0].resources[0].size, 'large');
+  assert.throws(() => one({ size: 'huge' }), /size must be one of/);
+  assert.throws(() => one({ widget: 'weather' }), /widget must be one of/);
+  const html = homePage({ user: { email: 'a@gttx.org' }, sections: one({ widget: 'gpa', url: 'https://docs.google.com/spreadsheets/d/x' }) });
+  assert.match(html, /data-gpa/);
 });

@@ -46,17 +46,37 @@ export function linkKind(url) {
   return { kind: 'web', label: host };
 }
 
+export const SIZES = ['small', 'wide', 'large'];
+export const WIDGETS = ['gpa'];
+export const SECTION_ICONS = ['book', 'home', 'briefcase', 'archive', 'star', 'folder'];
+
+function oneOf(value, allowed, fallback, where) {
+  const s = optionalString(value, where);
+  if (!s) return fallback;
+  if (!allowed.includes(s)) throw new Error(`${where} must be one of: ${allowed.join(', ')}`);
+  return s;
+}
+
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+
 export function validateResources(data) {
   if (!data || !Array.isArray(data.sections)) {
     throw new Error('resources.json must contain a "sections" list');
   }
+  const seen = new Set();
   return data.sections.map((section, i) => {
     const where = `sections[${i}]`;
     const items = section.resources ?? [];
     if (!Array.isArray(items)) throw new Error(`${where}.resources must be a list`);
+    const title = requiredString(section.title, `${where}.title`);
+    let id = slugify(title);
+    for (let n = 2; seen.has(id); n++) id = `${slugify(title)}-${n}`;
+    seen.add(id);
     return {
-      title: requiredString(section.title, `${where}.title`),
+      id,
+      title,
       description: optionalString(section.description, `${where}.description`),
+      icon: oneOf(section.icon, SECTION_ICONS, 'folder', `${where}.icon`),
       emptyMessage: optionalString(section.emptyMessage, `${where}.emptyMessage`) || 'Coming soon.',
       resources: items.map((item, j) => {
         const w = `${where}.resources[${j}]`;
@@ -65,6 +85,8 @@ export function validateResources(data) {
           title: requiredString(item.title, `${w}.title`),
           description: optionalString(item.description, `${w}.description`),
           url,
+          size: oneOf(item.size, SIZES, 'small', `${w}.size`),
+          widget: oneOf(item.widget, WIDGETS, null, `${w}.widget`),
           ...linkKind(url),
         };
       }),

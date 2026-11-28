@@ -77,7 +77,7 @@ for (const [name, account] of Object.entries(rejected)) {
     const { agent } = makeApp({ account });
     const cb = await signIn(agent);
     assert.equal(cb.status, 403);
-    assert.match(cb.text, /Access denied/);
+    assert.match(cb.text, /Access Denied/);
     const home = await agent.get('/');
     assert.equal(home.status, 302);
     assert.equal(home.headers.location, '/login');
@@ -223,4 +223,18 @@ test('login error messages are not reflected from the URL', async () => {
   const { app } = makeApp();
   const res = await request(app).get('/login?error=%3Cscript%3Ealert(1)%3C/script%3E');
   assert.doesNotMatch(res.text, /<script>alert/);
+});
+
+test('sidebar sections filter the dashboard on the server', async () => {
+  const { agent } = makeApp();
+  await signIn(agent);
+  const all = await agent.get('/');
+  assert.match(all.text, /href="\/\?section=academics"/);
+  const past = await agent.get('/?section=past-tests');
+  assert.equal(past.status, 200);
+  assert.match(past.text, /<h1>Past tests<\/h1>/);
+  assert.doesNotMatch(past.text, /href="https:\/\/example\.com\/word"/);
+  const bogus = await agent.get('/?section=%3Cscript%3E');
+  assert.equal(bogus.status, 200);
+  assert.doesNotMatch(bogus.text, /<script>/);
 });

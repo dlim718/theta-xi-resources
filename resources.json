@@ -2,17 +2,27 @@
   "sections": [
     {
       "title": "Academics",
+      "icon": "book",
       "description": "Course info, professor reviews and grade tools.",
       "resources": [
         {
           "title": "The Word",
           "description": "The chapter's course and professor notes.",
-          "url": "https://drive.google.com/drive/folders/1m-teAZbwlULl5TQZMle3QyhmbmhHv9mp"
+          "url": "https://drive.google.com/drive/folders/1m-teAZbwlULl5TQZMle3QyhmbmhHv9mp",
+          "size": "large"
         },
         {
-          "title": "Word Usage Guide",
-          "description": "How to read and contribute to The Word.",
-          "url": "https://docs.google.com/document/d/1o8IbV7bOoZlpZCRtmnvxE3xKTB0tGpmcVT9Bsud2qUM/edit"
+          "title": "GPA Calculator",
+          "description": "Estimate your semester GPA.",
+          "url": "https://docs.google.com/spreadsheets/d/1EYRKL-hfu6Le5RKfQlR3YSc1LH95dh5brwAKJlU0Nis/edit?gid=0#gid=0",
+          "size": "large",
+          "widget": "gpa"
+        },
+        {
+          "title": "Rate My Professor",
+          "description": "Professor reviews from brothers.",
+          "url": "https://docs.google.com/spreadsheets/d/1DTQnkS6za-XGPfxZhiioGMhvfHlI2BpIWeQRpWpQv-s/edit?gid=885389015#gid=885389015",
+          "size": "wide"
         },
         {
           "title": "Course Compare",
@@ -20,39 +30,39 @@
           "url": "https://coursecompare.app/"
         },
         {
-          "title": "Rate my Professor",
-          "description": "Professor reviews.",
-          "url": "https://docs.google.com/spreadsheets/d/1DTQnkS6za-XGPfxZhiioGMhvfHlI2BpIWeQRpWpQv-s/edit?gid=885389015#gid=885389015"
+          "title": "Word Usage Guide",
+          "description": "How to read and contribute to The Word.",
+          "url": "https://docs.google.com/document/d/1o8IbV7bOoZlpZCRtmnvxE3xKTB0tGpmcVT9Bsud2qUM/edit"
         },
         {
-          "title": "Internal Word and Rate my Professor Intake Form",
+          "title": "Internal Word and Rate My Professor Intake Form",
           "description": "Submit a course or professor review.",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScv9FdnMUt8xfl8Hn8TsJMN5-R9UIHQqissXMMYYA2IWknvGA/viewform"
-        },
-        {
-          "title": "GPA Calculator",
-          "description": "Estimate your semester and overall GPA.",
-          "url": "https://docs.google.com/spreadsheets/d/1EYRKL-hfu6Le5RKfQlR3YSc1LH95dh5brwAKJlU0Nis/edit?gid=0#gid=0"
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScv9FdnMUt8xfl8Hn8TsJMN5-R9UIHQqissXMMYYA2IWknvGA/viewform",
+          "size": "wide"
         }
       ]
     },
     {
-      "title": "House and tech",
+      "title": "House and Tech",
+      "icon": "home",
       "resources": [
         {
           "title": "Printer Connection Guide",
           "description": "Connect your laptop or phone to the house printer.",
-          "url": "https://docs.google.com/document/d/1O33X9kKOeS_9g4YLa7uU3TIIVPBxOTLQjvEq8j0Ol00/edit?tab=t.0"
+          "url": "https://docs.google.com/document/d/1O33X9kKOeS_9g4YLa7uU3TIIVPBxOTLQjvEq8j0Ol00/edit?tab=t.0",
+          "size": "wide"
         }
       ]
     },
     {
       "title": "Internships",
+      "icon": "briefcase",
       "description": "Recruiting guides, resume help and alumni contacts.",
       "resources": []
     },
     {
-      "title": "Past tests",
+      "title": "Past Tests",
+      "icon": "archive",
       "description": "Past exams and study materials by course.",
       "resources": []
     }

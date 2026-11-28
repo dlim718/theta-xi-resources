@@ -166,7 +166,13 @@ export function createApp({ config, google, resources, brand, now = Date.now }) 
   // ---------- Private routes ----------
 
   app.get('/', (req, res) => {
-    res.send(views.homePage({ user: res.locals.user, sections: resources, brand, now: new Date(now()) }));
+    res.send(views.homePage({
+      user: res.locals.user,
+      sections: resources,
+      brand,
+      now: new Date(now()),
+      active: typeof req.query.section === 'string' ? req.query.section : null,
+    }));
   });
 
   app.use((req, res) => {

@@ -22,7 +22,14 @@ redeploys automatically in a minute or two.
 }
 ```
 
-- Leave `"url": ""` to show a greyed-out **Link coming soon** card.
+- Leave `"url": ""` to show a greyed-out **Link coming soon** widget.
+- `"size"` sets the widget size on the dashboard: `"small"` (default), `"wide"`
+  (two columns) or `"large"` (two by two). A `"large"` link becomes the blue
+  featured widget.
+- `"widget": "gpa"` turns a resource into the built-in GPA calculator, with
+  its `url` as the "Full GPA sheet" button.
+- Each section can set an `"icon"` for the sidebar: `book`, `home`, `briefcase`,
+  `archive`, `star` or `folder`.
 - Links must start with `https://`.
 - To add a new resource, copy a `{ ... }` block into a section's `"resources"` list
   (mind the commas between blocks).
