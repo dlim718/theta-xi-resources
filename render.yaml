@@ -1,0 +1,29 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Secrets are NOT stored here. Render asks for the `sync: false` values when
+# you create the service, and generates SESSION_SECRET for you.
+services:
+  - type: web
+    name: theta-xi-resources
+    runtime: node
+    plan: free # change to "starter" to avoid cold starts after 15 idle minutes
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: ALLOWED_DOMAIN
+        value: gttx.org
+      - key: SESSION_MAX_AGE_HOURS
+        value: "168"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: BASE_URL
+        sync: false

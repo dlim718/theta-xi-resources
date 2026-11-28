@@ -1,0 +1,16 @@
+node_modules/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+client_secret*.json
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+npm-debug.log*

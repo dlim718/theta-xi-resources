@@ -1,0 +1,25 @@
+{
+  "name": "theta-xi-resources",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private resources site for Theta Xi, restricted to gttx.org Google Workspace accounts.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cookie-session": "^2.1.1",
+    "express": "^5.3.0",
+    "google-auth-library": "^10.9.1",
+    "helmet": "^8.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "sections": [
+    {
+      "title": "Academics",
+      "description": "Course info, professor reviews and grade tools.",
+      "resources": [
+        {
+          "title": "The Word",
+          "description": "The chapter's course and professor notes.",
+          "url": "https://drive.google.com/drive/folders/1m-teAZbwlULl5TQZMle3QyhmbmhHv9mp"
+        },
+        {
+          "title": "Word Usage Guide",
+          "description": "How to read and contribute to The Word.",
+          "url": "https://docs.google.com/document/d/1o8IbV7bOoZlpZCRtmnvxE3xKTB0tGpmcVT9Bsud2qUM/edit"
+        },
+        {
+          "title": "Course Compare",
+          "description": "Compare courses side by side.",
+          "url": "https://coursecompare.app/"
+        },
+        {
+          "title": "Rate my Professor",
+          "description": "Professor reviews.",
+          "url": "https://docs.google.com/spreadsheets/d/1DTQnkS6za-XGPfxZhiioGMhvfHlI2BpIWeQRpWpQv-s/edit?gid=885389015#gid=885389015"
+        },
+        {
+          "title": "Internal Word and Rate my Professor Intake Form",
+          "description": "Submit a course or professor review.",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScv9FdnMUt8xfl8Hn8TsJMN5-R9UIHQqissXMMYYA2IWknvGA/viewform"
+        },
+        {
+          "title": "GPA Calculator",
+          "description": "Estimate your semester and overall GPA.",
+          "url": "https://docs.google.com/spreadsheets/d/1EYRKL-hfu6Le5RKfQlR3YSc1LH95dh5brwAKJlU0Nis/edit?gid=0#gid=0"
+        }
+      ]
+    },
+    {
+      "title": "House and tech",
+      "resources": [
+        {
+          "title": "Printer Connection Guide",
+          "description": "Connect your laptop or phone to the house printer.",
+          "url": "https://docs.google.com/document/d/1O33X9kKOeS_9g4YLa7uU3TIIVPBxOTLQjvEq8j0Ol00/edit?tab=t.0"
+        }
+      ]
+    },
+    {
+      "title": "Internships",
+      "description": "Recruiting guides, resume help and alumni contacts.",
+      "resources": []
+    },
+    {
+      "title": "Past tests",
+      "description": "Past exams and study materials by course.",
+      "resources": []
+    }
+  ]
+}
