@@ -26,7 +26,7 @@ function safeEqual(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
-export function createApp({ config, google, resources, now = Date.now }) {
+export function createApp({ config, google, resources, brand, now = Date.now }) {
   const app = express();
   const maxAgeMs = config.sessionMaxAgeHours * 60 * 60 * 1000;
   const domain = config.allowedDomain;
@@ -91,7 +91,7 @@ export function createApp({ config, google, resources, now = Date.now }) {
   app.get('/login', (req, res) => {
     if (currentUser(req)) return res.redirect('/');
     const message = LOGIN_MESSAGES[req.query.error] || null;
-    res.send(views.loginPage({ domain, message }));
+    res.send(views.loginPage({ domain, message, brand }));
   });
 
   app.get('/auth/google', async (req, res) => {
@@ -131,7 +131,7 @@ export function createApp({ config, google, resources, now = Date.now }) {
 
     if (!isAllowedAccount(payload, domain)) {
       req.session = null;
-      return res.status(403).send(views.deniedPage({ domain }));
+      return res.status(403).send(views.deniedPage({ domain, brand }));
     }
 
     const returnTo = isSafeReturnPath(req.session.returnTo) ? req.session.returnTo : '/';
@@ -166,17 +166,17 @@ export function createApp({ config, google, resources, now = Date.now }) {
   // ---------- Private routes ----------
 
   app.get('/', (req, res) => {
-    res.send(views.homePage({ user: res.locals.user, sections: resources }));
+    res.send(views.homePage({ user: res.locals.user, sections: resources, brand, now: new Date(now()) }));
   });
 
   app.use((req, res) => {
-    res.status(404).send(views.notFoundPage({ user: res.locals.user }));
+    res.status(404).send(views.notFoundPage({ user: res.locals.user, brand }));
   });
 
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
     console.error(err);
-    res.status(500).send(views.errorPage());
+    res.status(500).send(views.errorPage({ brand }));
   });
 
   return app;

@@ -89,3 +89,34 @@ test('resource text is HTML-escaped', () => {
   assert.doesNotMatch(html, /<x>/);
   assert.match(html, /&lt;img/);
 });
+
+test('link types are detected for card labels and icons', async () => {
+  const { linkKind } = await import('../src/resources.js');
+  assert.equal(linkKind('https://drive.google.com/drive/folders/abc').kind, 'folder');
+  assert.equal(linkKind('https://docs.google.com/document/d/abc/edit').kind, 'doc');
+  assert.equal(linkKind('https://docs.google.com/spreadsheets/d/abc/edit').kind, 'sheet');
+  assert.equal(linkKind('https://docs.google.com/forms/d/e/abc/viewform').kind, 'form');
+  assert.equal(linkKind('https://forms.gle/abc').kind, 'form');
+  assert.deepEqual(linkKind('https://www.coursecompare.app/'), { kind: 'web', label: 'coursecompare.app' });
+  assert.equal(linkKind(null).kind, 'pending');
+});
+
+test('official logo files are used when present', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { pathToFileURL } = await import('node:url');
+  const { detectBrand } = await import('../src/brand.js');
+  const dir = mkdtempSync(join(tmpdir(), 'brand-'));
+  mkdirSync(join(dir, 'brand'));
+  const url = pathToFileURL(dir + '/');
+  assert.deepEqual(detectBrand(url), { thetaXiLogo: null, georgiaTechLogo: null });
+  writeFileSync(join(dir, 'brand', 'theta-xi-logo.png'), '');
+  assert.equal(detectBrand(url).thetaXiLogo, '/static/brand/theta-xi-logo.png');
+  const html = homePage({
+    user: { email: 'a@gttx.org' },
+    sections: [],
+    brand: { thetaXiLogo: '/static/brand/theta-xi-logo.png', georgiaTechLogo: null },
+  });
+  assert.match(html, /src="\/static\/brand\/theta-xi-logo\.png"/);
+});

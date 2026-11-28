@@ -32,6 +32,29 @@ redeploys automatically in a minute or two.
 - Run `npm test` before pushing: it checks that the file is valid and that no
   required resource has gone missing.
 
+### Logos
+
+The site uses a typographic ΘΞ monogram and a "Georgia Tech" wordmark until you
+add official logo files. To use official artwork, put the files here, using these
+exact names (SVG preferred; PNG or WebP also work), then restart or redeploy:
+
+```
+public/brand/theta-xi-logo.svg        shown in the header and on the sign-in page
+public/brand/georgia-tech-logo.svg    replaces the "Georgia Tech" text
+```
+
+- **Theta Xi:** get the approved files from Theta Xi national's brand guidelines or
+  your chapter advisor, rather than copying them off a webpage. A transparent
+  logo that reads well on dark blue works best.
+- **Georgia Tech:** GT controls how student organizations use its logos, and they
+  usually need approval. Check with Student Engagement or the GT brand office
+  before adding it. The text wordmark is fine without approval.
+
+Files in `public/` are publicly downloadable, which is fine for logos.
+
+Each card's icon and label (Drive folder, Google Doc, Google Sheet, Google Form,
+or the website name) are worked out from the link automatically.
+
 ---
 
 ## 2. How access is enforced

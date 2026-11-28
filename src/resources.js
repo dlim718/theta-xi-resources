@@ -27,6 +27,25 @@ function parseUrl(value, where) {
   return url.href;
 }
 
+// Works out what a link points to, for the small label and icon on each card.
+export function linkKind(url) {
+  if (!url) return { kind: 'pending', label: 'Link coming soon' };
+  const { hostname, pathname } = new URL(url);
+  const host = hostname.replace(/^www\./, '');
+  if (host === 'forms.gle') return { kind: 'form', label: 'Google Form' };
+  if (host === 'docs.google.com') {
+    if (pathname.startsWith('/document')) return { kind: 'doc', label: 'Google Doc' };
+    if (pathname.startsWith('/spreadsheets')) return { kind: 'sheet', label: 'Google Sheet' };
+    if (pathname.startsWith('/forms')) return { kind: 'form', label: 'Google Form' };
+    if (pathname.startsWith('/presentation')) return { kind: 'slides', label: 'Google Slides' };
+  }
+  if (host === 'drive.google.com') {
+    if (pathname.includes('/folders/')) return { kind: 'folder', label: 'Drive folder' };
+    return { kind: 'file', label: 'Drive file' };
+  }
+  return { kind: 'web', label: host };
+}
+
 export function validateResources(data) {
   if (!data || !Array.isArray(data.sections)) {
     throw new Error('resources.json must contain a "sections" list');
@@ -41,10 +60,12 @@ export function validateResources(data) {
       emptyMessage: optionalString(section.emptyMessage, `${where}.emptyMessage`) || 'Coming soon.',
       resources: items.map((item, j) => {
         const w = `${where}.resources[${j}]`;
+        const url = parseUrl(item.url, `${w}.url`);
         return {
           title: requiredString(item.title, `${w}.title`),
           description: optionalString(item.description, `${w}.description`),
-          url: parseUrl(item.url, `${w}.url`),
+          url,
+          ...linkKind(url),
         };
       }),
     };
